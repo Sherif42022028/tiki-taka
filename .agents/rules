@@ -1,0 +1,121 @@
+# TikiTaka-Lab Project Rules
+
+## Tech Stack
+- Next.js 14 with App Router
+- TypeScript (strict mode)
+- Tailwind CSS for styling
+- Konva.js for tactical pitch canvas
+- React Flow for passing network visualization
+- GitHub Models API (GPT-4o mini) for AI tactical analysis
+- Groq API as fallback
+- Client-side only architecture (no backend server)
+
+## Design Principles
+- Dark theme (#0a0a0a background) with football aesthetic
+- Pitch green (#2D5016) for canvas background
+- White pitch markings (#FFFFFF)
+- Clean, professional UI resembling coaching software
+- Desktop-first, tablet-friendly, mobile warning
+- Smooth animations (60fps target)
+
+## Code Standards
+- All components in /components with clear naming (PitchCanvas.tsx, PlayerNode.tsx)
+- Custom hooks in /hooks (usePlayerDrag.ts, useFormation.ts, useAnimation.ts)
+- Types in /types (Player.ts, Formation.ts, TacticalPlan.ts, Keyframe.ts)
+- API clients in /lib/api (githubModels.ts, groqClient.ts)
+- Formation presets in /data/formations.ts
+- Never hardcode API keys - use environment variables
+- All canvas dimensions must be responsive and scale to container
+- Use "use client" directive for all interactive components
+- Separate presentation from logic (custom hooks pattern)
+- Canvas components must use dynamic import with ssr: false
+
+## Data Structures
+
+### Player Position
+- Stored as normalized coordinates (0-1 range relative to pitch)
+- Format: { id: string, number: number, name: string, x: number, y: number, team: 'home' | 'away' }
+
+### Formation
+- Format: { name: string, positions: PlayerPosition[], description: string }
+- Common formations: 4-3-3, 4-4-2, 3-4-3, 3-5-2, 4-2-3-1
+
+### Tactical Plan
+- Includes: formation, player positions, lines/arrows, zones, keyframes, AI analysis
+- Must be serializable to JSON for save/load
+
+### Keyframe (for animation)
+- Format: { timestamp: number, players: PlayerPosition[], lines: Line[], zones: Zone[] }
+
+## Canvas Rules
+- Pitch dimensions: 105m x 68m (standard regulation)
+- Maintain aspect ratio when scaling
+- Player nodes: 30px diameter circles
+- Jersey numbers centered in white text
+- Dragging should feel smooth (no lag)
+- Lines/arrows should have arrowheads
+- Zones should be semi-transparent (opacity: 0.3)
+- All canvas elements must have proper z-index (zones behind players behind lines)
+
+## AI Integration
+- Use GitHub Models API (GPT-4o mini) as primary
+- Fallback to Groq if rate limited
+- Prompt format: send formation as JSON with player coordinates
+- AI response should cover: defensive vulnerabilities, passing lanes, pressing triggers, buildup quality, recommendations
+- Parse AI response as structured tactical report
+- Cache AI responses to avoid redundant API calls
+- Show loading state during analysis (minimum 500ms for UX)
+- Allow cancellation of in-progress analysis
+- Display token/credit usage if available
+
+## Animation System
+- Keyframe-based animation (like video editing timeline)
+- Smooth interpolation between keyframes using easing functions
+- Support for play/pause/scrub
+- Playback speed control (0.5x, 1x, 2x)
+- Loop option
+- Maximum 60 keyframes per animation (1 minute at 1fps)
+
+## Export Features
+- PDF export must include: pitch visualization, formation name, date, AI analysis, player list
+- Use html2canvas to capture canvas, jsPDF to generate PDF
+- Image export (PNG) at 2x resolution for quality
+- Save/load tactics to localStorage
+- Export filename format: tactics_[formation-name]_[YYYY-MM-DD].pdf
+
+## Testing in Browser
+- Every feature must be visually verifiable
+- Test drag-and-drop smoothness (should feel native)
+- Test export downloads (files must open correctly)
+- Test AI responses with sample formations
+- Test animation playback (should be smooth, no stuttering)
+- Test on multiple screen sizes (desktop, tablet)
+- Test undo/redo (should work for all actions)
+
+## Performance Requirements
+- Initial page load: < 2 seconds
+- Canvas render: 60fps
+- Player drag: no perceptible lag
+- AI analysis: < 5 seconds (depends on API)
+- Animation playback: smooth 30-60fps
+- Export generation: < 3 seconds
+
+## Error Handling
+- Graceful fallback if AI API fails
+- Clear error messages for user
+- Console errors for debugging
+- Error boundaries around canvas
+- Retry logic for API calls (max 3 attempts)
+
+## Accessibility
+- Keyboard shortcuts for common actions (Ctrl+Z undo, Ctrl+S save, Space play/pause)
+- ARIA labels on interactive elements
+- High contrast mode support
+- Focus indicators visible
+
+## Security
+- Never expose API keys in client code
+- Validate all user inputs
+- Sanitize AI responses before rendering
+- No eval() or dangerous HTML rendering
+- Rate limit client-side API calls
