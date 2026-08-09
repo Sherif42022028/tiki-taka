@@ -5,36 +5,48 @@ import { FORMATIONS } from "@/data/formations";
 
 interface FormationSelectorProps {
   currentFormation: string;
-  onFormationChange: (formationName: string) => void;
+  onFormationChange: (name: string) => void;
 }
 
 export default function FormationSelector({
   currentFormation,
   onFormationChange,
 }: FormationSelectorProps) {
+  const activeFormationObj = FORMATIONS.find((f) => f.name === currentFormation);
+
   return (
-    <div className="w-[140px] flex flex-col space-y-2">
-      <span className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase px-1">
+    <div className="w-[140px] flex flex-col space-y-1.5">
+      <label htmlFor="formation-select" className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase px-1">
         Formation
-      </span>
-      <div className="flex flex-col space-y-1.5">
-        {FORMATIONS.map((preset) => {
-          const isActive = currentFormation === preset.name;
+      </label>
+
+      {/* Grid of Quick Buttons for Formations */}
+      <div className="grid grid-cols-3 gap-1">
+        {FORMATIONS.map((f) => {
+          const isSelected = f.name === currentFormation;
           return (
             <button
-              key={preset.name}
-              onClick={() => onFormationChange(preset.name)}
-              className={`w-full py-2 px-3 rounded-lg text-xs font-semibold text-center transition-all duration-200 cursor-pointer ${
-                isActive
-                  ? "bg-[#F7B538] text-zinc-950 shadow-md shadow-amber-500/20 font-bold"
-                  : "bg-[#1a1a1a] text-zinc-200 border border-zinc-800/80 hover:bg-zinc-800/80 hover:text-white"
+              key={f.name}
+              onClick={() => onFormationChange(f.name)}
+              className={`py-1 px-1.5 rounded-md text-[11px] font-bold font-mono transition-all cursor-pointer ${
+                isSelected
+                  ? "bg-blaugrana text-white border-2 border-[#EDBB00] shadow-md shadow-amber-500/20 scale-95"
+                  : "bg-[#1e293b] text-zinc-300 hover:bg-zinc-800 hover:text-white border border-zinc-800"
               }`}
+              title={f.description}
             >
-              {preset.name}
+              {f.name}
             </button>
           );
         })}
       </div>
+
+      {/* Active Formation Description */}
+      {activeFormationObj && (
+        <span className="text-[9px] text-zinc-400 px-1 leading-tight italic">
+          {activeFormationObj.description}
+        </span>
+      )}
     </div>
   );
 }

@@ -24,29 +24,36 @@ export async function exportToPDF(data: {
   const pdfHeight = pdf.internal.pageSize.getHeight(); // 210mm
 
   const addPageHeaderFooter = (pageNumber: number, totalPages: number) => {
-    // Header
-    pdf.setFillColor(17, 17, 17);
-    pdf.rect(0, 0, pdfWidth, 14, "F");
+    // Top Blaugrana Stripe (2mm)
+    pdf.setFillColor(165, 0, 68); // Garnet
+    pdf.rect(0, 0, pdfWidth / 2, 2, "F");
+    pdf.setFillColor(0, 77, 152); // Blue
+    pdf.rect(pdfWidth / 2, 0, pdfWidth / 2, 2, "F");
 
+    // Header Background
+    pdf.setFillColor(17, 24, 39);
+    pdf.rect(0, 2, pdfWidth, 14, "F");
+
+    // Header Title (Gold)
     pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(10);
-    pdf.setTextColor(247, 181, 56); // Gold #F7B538
-    pdf.text("TikiTaka-Lab Tactical Report", 12, 9);
+    pdf.setFontSize(11);
+    pdf.setTextColor(237, 187, 0); // Gold #EDBB00
+    pdf.text("TikiTaka-Lab Tactical Report", 12, 11);
 
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(9);
     pdf.setTextColor(180, 180, 180);
-    pdf.text(`Formation: ${formationId} | Date: ${dateStr}`, pdfWidth - 12, 9, {
+    pdf.text(`Formation: ${formationId} | Date: ${dateStr}`, pdfWidth - 12, 11, {
       align: "right",
     });
 
-    // Footer
-    pdf.setFillColor(17, 17, 17);
+    // Footer Background
+    pdf.setFillColor(17, 24, 39);
     pdf.rect(0, pdfHeight - 10, pdfWidth, 10, "F");
 
-    pdf.setFontSize(8);
-    pdf.setTextColor(120, 120, 120);
-    pdf.text("La Masia Positional Play Analysis Engine", 12, pdfHeight - 4);
+    pdf.setFontSize(7.5);
+    pdf.setTextColor(140, 140, 140);
+    pdf.text("Inspired by positional play philosophy. Not affiliated with FC Barcelona.", 12, pdfHeight - 4);
     pdf.text(`Page ${pageNumber} of ${totalPages}`, pdfWidth - 12, pdfHeight - 4, {
       align: "right",
     });
@@ -60,7 +67,7 @@ export async function exportToPDF(data: {
       const canvas = await html2canvas(canvasContainerElement, {
         scale: 2, // 2x high resolution
         useCORS: true,
-        backgroundColor: "#0a0a0a",
+        backgroundColor: "#0A0E1A",
       });
 
       const imgData = canvas.toDataURL("image/png");
@@ -70,8 +77,8 @@ export async function exportToPDF(data: {
       const imgX = (pdfWidth - imgWidth) / 2;
       const imgY = (pdfHeight - imgHeight) / 2 + 2;
 
-      pdf.setFillColor(10, 10, 10);
-      pdf.rect(0, 14, pdfWidth, pdfHeight - 24, "F");
+      pdf.setFillColor(10, 14, 26);
+      pdf.rect(0, 16, pdfWidth, pdfHeight - 26, "F");
 
       pdf.addImage(imgData, "PNG", imgX, imgY, imgWidth, imgHeight);
       addPageHeaderFooter(1, totalPages);
@@ -80,18 +87,18 @@ export async function exportToPDF(data: {
     }
   }
 
-  // Page 2: AI Analysis Report (or fallback text)
+  // Page 2: AI Analysis Report (if available)
   if (aiReport) {
     pdf.addPage();
-    pdf.setFillColor(10, 10, 10);
-    pdf.rect(0, 14, pdfWidth, pdfHeight - 24, "F");
+    pdf.setFillColor(10, 14, 26);
+    pdf.rect(0, 16, pdfWidth, pdfHeight - 26, "F");
 
-    let currY = 25;
+    let currY = 27;
 
     // Report Title
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(14);
-    pdf.setTextColor(247, 181, 56);
+    pdf.setTextColor(237, 187, 0);
     pdf.text("Positional Play Tactical Analysis", 16, currY);
     currY += 10;
 

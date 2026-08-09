@@ -221,6 +221,27 @@ export default function PitchCanvas({
             fill={strokeColor}
           />
 
+          {/* Subtle Watermark Crest in Center of Pitch */}
+          <Group
+            x={offsetX + (PITCH_LENGTH_M / 2) * scale}
+            y={offsetY + (PITCH_WIDTH_M / 2) * scale}
+            opacity={0.12}
+          >
+            <Circle radius={45} stroke="#EDBB00" strokeWidth={2} strokeScaleEnabled={false} />
+            <Text
+              text="TT"
+              fontSize={32}
+              fontStyle="bold"
+              fontFamily="sans-serif"
+              fill="#EDBB00"
+              align="center"
+              verticalAlign="middle"
+              x={-30}
+              y={-18}
+              width={60}
+            />
+          </Group>
+
           {/* Left Penalty Box */}
           <Rect
             x={offsetX}

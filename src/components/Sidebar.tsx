@@ -128,16 +128,16 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-[200px] h-[calc(100vh-65px)] bg-[#111111] border-r border-[#222222] p-2.5 flex flex-col justify-between shrink-0 overflow-y-auto">
+    <aside className="w-[200px] h-[calc(100vh-65px)] bg-[#111827] border-r border-[#1e293b] p-2.5 flex flex-col justify-between shrink-0 overflow-y-auto">
       <div className="space-y-4">
-        {/* Analyze with AI Main Action Button */}
+        {/* Analyze with AI Main Action Button with Blaugrana Glow */}
         <button
           onClick={handleAnalyzeWithAI}
           disabled={isAnalyzing}
-          className="w-full py-2.5 px-3 rounded-xl bg-[#F7B538] hover:bg-amber-400 text-zinc-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer disabled:opacity-50"
+          className="w-full py-2.5 px-3 rounded-xl btn-blaugrana-glow text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 border border-[#EDBB00]/40"
         >
-          <Sparkles className={`w-4 h-4 text-zinc-950 ${isAnalyzing ? "animate-spin" : ""}`} />
-          <span>{isAnalyzing ? "Analyzing..." : "Analyze with AI"}</span>
+          <Sparkles className={`w-4 h-4 text-[#EDBB00] ${isAnalyzing ? "animate-spin" : ""}`} />
+          <span className="text-[#EDBB00] tracking-wide">{isAnalyzing ? "Analyzing..." : "Analyze with AI"}</span>
         </button>
 
         {/* Formation & Reset/Save Controls */}
@@ -150,7 +150,7 @@ export default function Sidebar() {
             <button
               onClick={resetFormation}
               title="Reset player positions to default formation"
-              className="flex-1 py-1.5 px-2 rounded-md bg-[#1a1a1a] hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer"
+              className="flex-1 py-1.5 px-2 rounded-md bg-[#0F172A] hover:bg-[#1E293B] border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer"
             >
               <RotateCcw className="w-3 h-3 text-zinc-400" />
               <span>Reset</span>
@@ -158,7 +158,7 @@ export default function Sidebar() {
             <button
               onClick={handleSaveSnapshot}
               title="Save current tactic snapshot"
-              className="flex-1 py-1.5 px-2 rounded-md bg-[#1a1a1a] hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer"
+              className="flex-1 py-1.5 px-2 rounded-md bg-[#0F172A] hover:bg-[#1E293B] border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer"
             >
               {savedSuccess ? (
                 <>
@@ -181,7 +181,7 @@ export default function Sidebar() {
               disabled={!canUndo()}
               aria-label="Undo action"
               title="Undo action (Ctrl+Z)"
-              className="flex-1 py-1 px-2 rounded-md bg-[#1a1a1a] hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex-1 py-1 px-2 rounded-md bg-[#0F172A] hover:bg-[#1E293B] border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <Undo2 className="w-3 h-3 text-zinc-400" />
               <span>Undo</span>
@@ -191,7 +191,7 @@ export default function Sidebar() {
               disabled={!canRedo()}
               aria-label="Redo action"
               title="Redo action (Ctrl+Shift+Z)"
-              className="flex-1 py-1 px-2 rounded-md bg-[#1a1a1a] hover:bg-zinc-800 border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex-1 py-1 px-2 rounded-md bg-[#0F172A] hover:bg-[#1E293B] border border-zinc-800 text-[11px] text-zinc-300 flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <Redo2 className="w-3 h-3 text-zinc-400" />
               <span>Redo</span>
@@ -199,12 +199,18 @@ export default function Sidebar() {
           </div>
         </div>
 
+        {/* Signature Blaugrana Gradient Divider */}
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#A50044] to-[#004D98] my-3 opacity-60" />
+
         {/* Drawing & Zone Toolbars */}
         <DrawingTools
           activeTool={activeTool}
           onToolChange={setTool}
           onClearArrows={clearLines}
         />
+
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#004D98] to-[#A50044] my-3 opacity-60" />
+
         <ZoneTools
           activeTool={activeTool}
           selectedColor={selectedZoneColor}
@@ -214,6 +220,8 @@ export default function Sidebar() {
           onLabelChange={setZoneLabel}
           onClearZones={clearZones}
         />
+
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#A50044] to-[#EDBB00] my-3 opacity-60" />
 
         {/* Export & Save Toolbar */}
         <ExportTools />
@@ -233,7 +241,7 @@ export default function Sidebar() {
                 className="flex items-center justify-between text-[10px] px-1.5 py-1 rounded bg-[#18181b] text-zinc-300 font-mono"
               >
                 <div className="flex items-center gap-1.5 truncate">
-                  <span className="w-3.5 h-3.5 rounded-full bg-[#A50044] text-white flex items-center justify-center text-[9px] font-bold shrink-0">
+                  <span className="w-3.5 h-3.5 rounded-full bg-[#A50044] text-white flex items-center justify-center text-[9px] font-bold shrink-0 border border-[#EDBB00]">
                     {p.number}
                   </span>
                   <span className="truncate text-zinc-200">{p.name}</span>
@@ -249,8 +257,8 @@ export default function Sidebar() {
 
       {/* Footer Wordmark */}
       <div className="py-2 mt-4 border-t border-zinc-900 text-center shrink-0">
-        <span className="text-[10px] font-bold tracking-widest text-zinc-600 uppercase">
-          TikiTaka-Lab
+        <span className="text-[10px] font-bold tracking-widest text-[#EDBB00] uppercase opacity-70">
+          La Masia Engine
         </span>
       </div>
     </aside>

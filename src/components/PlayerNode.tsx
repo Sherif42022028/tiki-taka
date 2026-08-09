@@ -70,7 +70,18 @@ function PlayerNodeComponent({
       scaleX={interactionEnabled && isHovered ? 1.15 : 1}
       scaleY={interactionEnabled && isHovered ? 1.15 : 1}
     >
-      {/* Player Circle */}
+      {/* Outer Gold Ring */}
+      <Circle
+        radius={radius + 2.5}
+        fill="transparent"
+        stroke="#EDBB00"
+        strokeWidth={1.5}
+        shadowColor="#EDBB00"
+        shadowBlur={isHovered ? 15 : 0}
+        shadowOpacity={isHovered ? 0.9 : 0}
+      />
+
+      {/* Player Main Circle */}
       <Circle
         radius={radius}
         fill={teamColor}
@@ -98,26 +109,26 @@ function PlayerNodeComponent({
 
       {/* Hover Name Tooltip */}
       {interactionEnabled && isHovered && (
-        <Label y={-32}>
+        <Label y={-34}>
           <Tag
-            fill="#09090b"
-            stroke="#3f3f46"
+            fill="#0A0E1A"
+            stroke="#EDBB00"
             strokeWidth={1}
-            cornerRadius={4}
+            cornerRadius={6}
             pointerDirection="down"
             pointerWidth={6}
             pointerHeight={6}
-            shadowColor="black"
-            shadowBlur={6}
-            shadowOpacity={0.5}
+            shadowColor="#EDBB00"
+            shadowBlur={8}
+            shadowOpacity={0.4}
           />
           <Text
             text={`${player.name} (#${player.number})`}
             fontSize={11}
             fontStyle="bold"
             fontFamily="sans-serif"
-            fill="#FFFFFF"
-            padding={5}
+            fill="#F8FAFC"
+            padding={6}
             align="center"
           />
         </Label>
